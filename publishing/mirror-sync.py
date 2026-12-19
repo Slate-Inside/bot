@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Mirror the Raye repos from GitHub (the canonical public state) to Codeberg,
+"""Mirror the Slate repos from GitHub (the canonical public state) to Codeberg,
 GitLab and the lab's Forgejo.
 
-Source is GitHub, NOT /srv/raye: the working trees carry private work branches
+Source is GitHub, NOT /srv/slate: the working trees carry private work branches
 (v1/*, integration, dated fix branches) that must never reach a public mirror.
 Only the refs GitHub actually publishes are pushed: main, dev, hotfix/* and tags.
 
-Bare mirrors are kept in $RAYE_MIRROR_STAGE/<repo>.git so each run is a fetch,
+Bare mirrors are kept in $SLATE_MIRROR_STAGE/<repo>.git so each run is a fetch,
 not a clone. The GitHub fetch runs as the `gh` user, the only holder of the push
 key on this machine (lab-git-push keeps it unreadable by root, and so do we);
 the pushes run as root, because the mirror tokens are root-only. Tokens come from
-$RAYE_MIRROR_TOKENS (CODEBERG=, GITLAB=, FORGEJO=, see .env.example) and reach git
+$SLATE_MIRROR_TOKENS (CODEBERG=, GITLAB=, FORGEJO=, see .env.example) and reach git
 only through the environment, never argv.
 
   mirror-sync.py            every repo
@@ -21,13 +21,13 @@ import base64, os, pathlib, subprocess, sys
 
 REPOS = ("account apps archive bot community desktop files handbook installer iso "
          "kernel settings store theme update website wine").split()
-GITLAB_PATH = {"files": "raye-files", "update": "raye-update"}
-STAGE = pathlib.Path(os.environ.get("RAYE_MIRROR_STAGE", "/var/tmp/raye/mirror"))
-FORGEJO = os.environ.get("FORGEJO_PUSH_URL", "https://git.rayelinux.com")
+GITLAB_PATH = {"files": "slate-files", "update": "slate-update"}
+STAGE = pathlib.Path(os.environ.get("SLATE_MIRROR_STAGE", "/var/tmp/slate/mirror"))
+FORGEJO = os.environ.get("FORGEJO_PUSH_URL", "https://git.slateos.invalid")
 # what a public mirror may carry; anything else stays in the lab
 WANTED = ("refs/heads/main", "refs/heads/dev", "refs/heads/hotfix/", "refs/tags/")
 
-v = dict(l.strip().split("=", 1) for l in open(os.environ.get("RAYE_MIRROR_TOKENS", "/etc/raye-mirror/tokens.env")) if "=" in l)
+v = dict(l.strip().split("=", 1) for l in open(os.environ.get("SLATE_MIRROR_TOKENS", "/etc/slate-mirror/tokens.env")) if "=" in l)
 
 
 def env_http(user, token):
@@ -58,7 +58,7 @@ def wanted(ref):
 def refresh(repo):
     """Fetch the repo's published refs from GitHub into a bare mirror."""
     bare = STAGE / f"{repo}.git"
-    url = f"git@github.com:Raye-Linux/{repo}.git"
+    url = f"git@github.com:Slate-Inside/{repo}.git"
     if not bare.exists():
         bare.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["install", "-d", "-o", "gh", "-g", "gh", "-m", "755", str(bare)], check=True)
@@ -108,11 +108,11 @@ def main():
         bare, refs = refresh(repo)
         if bare is None:
             print(f"{repo}: github {refs}"); bad += 1; continue
-        cb = push(bare, refs, f"https://codeberg.org/Raye-Linux/{repo}.git", "raye", v["CODEBERG"], check)
-        gl = push(bare, refs, f"https://gitlab.com/raye-linux/{GITLAB_PATH.get(repo, repo)}.git",
+        cb = push(bare, refs, f"https://codeberg.org/Slate-Inside/{repo}.git", "slate", v["CODEBERG"], check)
+        gl = push(bare, refs, f"https://gitlab.com/slate-inside/{GITLAB_PATH.get(repo, repo)}.git",
                   "oauth2", v["GITLAB"], check)
-        fj = (push(bare, refs, f"{FORGEJO}/Raye-Linux/{repo}.git",
-                   "raye-mirror", v["FORGEJO"], check) if v.get("FORGEJO") else "no token")
+        fj = (push(bare, refs, f"{FORGEJO}/Slate-Inside/{repo}.git",
+                   "slate-mirror", v["FORGEJO"], check) if v.get("FORGEJO") else "no token")
         for s in (cb, gl, fj):
             if s.startswith(("FAILED", "UNREACHABLE", "BEHIND")):
                 bad += 1

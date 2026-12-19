@@ -1,19 +1,21 @@
-# Raye Linux Bot
+# SlateOS Bot
 
-The bot of the Raye Linux Discord server, and the tools that publish Raye's
+> **SlateOS is a fork of [Raye Linux](https://github.com/Raye-Linux) 2.0.** This repository comes from [Raye-Linux/bot](https://github.com/Raye-Linux/bot), renamed and restyled for SlateOS (grey accent, SlateOS logo). Raye Linux's copyright notices and licences are kept as they were; SlateOS's own changes are under the same licences.
+
+The bot of the SlateOS Discord server, and the tools that publish Slate's
 code and updates. This page is the map: what each part does and where its
 code is. New here? Read the
-[contributor guide](https://github.com/Raye-Linux/.github/blob/main/CONTRIBUTING.md) first.
+[contributor guide](https://github.com/Slate-Inside/.github/blob/main/CONTRIBUTING.md) first.
 
 ## The bot
 
 | Part | What it does | Code |
 |---|---|---|
-| Support assistant | Answers questions in the help forum, from the same knowledge base as the help bubble on rayelinux.com | [`website/backend/raye_site/discord_gateway.py`](https://github.com/Raye-Linux/website/blob/main/backend/raye_site/discord_gateway.py), [`discord_ai.py`](https://github.com/Raye-Linux/website/blob/main/backend/raye_site/discord_ai.py) |
-| Knowledge base | The facts both assistants answer from | [`support_facts.md`](https://github.com/Raye-Linux/website/blob/main/backend/raye_site/support_facts.md), built into `support_kb.json` by `website/tools/build_support_kb.py` |
-| Team roles | Gives and removes the Discord roles of Raye Team members when staff accept or revoke them (every 3 minutes) | [`website/backend/raye_site/grants.py`](https://github.com/Raye-Linux/website/blob/main/backend/raye_site/grants.py) |
-| Account badges | Puts the `developer` and `beta-tester` badges on Raye accounts, which open the Dev and Beta channels | [`website/deploy/data-01/raye-team-badges`](https://github.com/Raye-Linux/website/blob/main/deploy/data-01/raye-team-badges) |
-| Server tag counter | Keeps the "RAYE tag" stats channel up to date | [`discord/tagstat.js`](discord/tagstat.js) (here) |
+| Support assistant | Answers questions in the help forum, from the same knowledge base as the help bubble on slateos.invalid | [`website/backend/slate_site/discord_gateway.py`](https://github.com/Slate-Inside/website/blob/main/backend/slate_site/discord_gateway.py), [`discord_ai.py`](https://github.com/Slate-Inside/website/blob/main/backend/slate_site/discord_ai.py) |
+| Knowledge base | The facts both assistants answer from | [`support_facts.md`](https://github.com/Slate-Inside/website/blob/main/backend/slate_site/support_facts.md), built into `support_kb.json` by `website/tools/build_support_kb.py` |
+| Team roles | Gives and removes the Discord roles of Slate Team members when staff accept or revoke them (every 3 minutes) | [`website/backend/slate_site/grants.py`](https://github.com/Slate-Inside/website/blob/main/backend/slate_site/grants.py) |
+| Account badges | Puts the `developer` and `beta-tester` badges on Slate accounts, which open the Dev and Beta channels | [`website/deploy/data-01/slate-team-badges`](https://github.com/Slate-Inside/website/blob/main/deploy/data-01/slate-team-badges) |
+| Server tag counter | Keeps the "SLATE tag" stats channel up to date | [`discord/tagstat.js`](discord/tagstat.js) (here) |
 
 The Python parts live in the `website` repository on purpose: they share its
 knowledge base, its team database and its tests, and they are deployed with
@@ -23,10 +25,10 @@ requests for them on `website`.
 ### Run it yourself
 
 - Support assistant: `pip install discord.py aiohttp`, set the variables of
-  [`website/deploy/discord-ai.env.example`](https://github.com/Raye-Linux/website/blob/main/deploy/discord-ai.env.example)
+  [`website/deploy/discord-ai.env.example`](https://github.com/Slate-Inside/website/blob/main/deploy/discord-ai.env.example)
   to your own test server, put your test bot token in a file named
   `discord-bot-token` in a private folder, then
-  `cd backend && CREDENTIALS_DIRECTORY=<that folder> python3 -m raye_site.discord_gateway`.
+  `cd backend && CREDENTIALS_DIRECTORY=<that folder> python3 -m slate_site.discord_gateway`.
   Tests: `cd backend && python3 -m unittest discover -s tests -t tests`.
 - Tag counter: copy [`.env.example`](.env.example), then
   `node --env-file=.env discord/tagstat.js` (Node 20 or later).
@@ -36,7 +38,7 @@ request or a commit.
 
 ## Publishing
 
-### Packages: Raye Update channels
+### Packages: Slate Update channels
 
 Every package goes through four channels, one APT suite each:
 
@@ -47,28 +49,28 @@ Every package goes through four channels, one APT suite each:
 |---|---|---|
 | Dev | accounts with the `developer` badge | every build, as soon as it is built |
 | Beta | accounts with the `beta-tester` badge | the build with the fixes for what Dev found |
-| Public Beta | anyone who signs up on rayelinux.com | the public beta |
+| Public Beta | anyone who signs up on slateos.invalid | the public beta |
 | Stable | everyone | finished versions |
 
 The tools are in the `iso` repository: `tools/publish-repo` writes one
 channel (`--suite resolute-dev --debs DIR`) or promotes the one below it
 (`--suite resolute-beta --from-suite resolute-dev`), and
-`tools/publish-mirrors` copies the signed tree to dl.rayelinux.com and
+`tools/publish-mirrors` copies the signed tree to dl.slateos.invalid and
 GitHub Pages. Full guide:
-[`iso/tools/publishing.md`](https://github.com/Raye-Linux/iso/blob/main/tools/publishing.md).
+[`iso/tools/publishing.md`](https://github.com/Slate-Inside/iso/blob/main/tools/publishing.md).
 Only maintainers publish; a contributor's part ends with a merged pull request.
 
 ### Source code: the mirrors
 
 GitHub is the reference copy. [`publishing/`](publishing/) copies every
-repository to Codeberg, GitLab, git.rayelinux.com and dl.rayelinux.com/git:
+repository to Codeberg, GitLab, git.slateos.invalid and dl.slateos.invalid/git:
 
 - `mirror-sync.py` pushes the branches GitHub publishes (`main`, `dev`,
   `hotfix/*` and tags) to Codeberg, GitLab and Forgejo. `--check` only
   reports what is behind.
 - `publish-git-mirror.py` rebuilds the plain-HTTPS copies on
-  dl.rayelinux.com/git from the same refs.
-- `mirror-all` runs both, hourly through `systemd/raye-mirror-sync.timer`.
+  dl.slateos.invalid/git from the same refs.
+- `mirror-all` runs both, hourly through `systemd/slate-mirror-sync.timer`.
 
 Keys come from files named in the environment (see [`.env.example`](.env.example)),
 never from the command line.

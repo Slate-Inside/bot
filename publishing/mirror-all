@@ -1,5 +1,5 @@
 #!/bin/sh
-# Keep every Raye mirror level with GitHub.
+# Keep every Slate mirror level with GitHub.
 #
 # mirror-sync.py pushes GitHub's published refs (main, dev, hotfix/*, tags) to
 # Codeberg, GitLab and the lab's Forgejo. It is cheap when nothing moved -- a
@@ -7,7 +7,7 @@
 # rebuilds the R2 mirror from the same GitHub-backed bare copies and re-uploads,
 # which is not cheap: it runs only when mirror-sync actually pushed something.
 set -u
-log=/var/log/raye-mirror.log
+log=/var/log/slate-mirror.log
 here=$(dirname "$(readlink -f "$0")")
 out=$(python3 -I "$here/mirror-sync.py" 2>&1); rc=$?
 printf '%s  mirror-sync rc=%s\n%s\n' "$(date -Is)" "$rc" "$out" >> "$log"

@@ -1,7 +1,7 @@
 .env
 *.env
 !.env.example
-raye-tagstat.json
+slate-tagstat.json
 __pycache__/
 .claude/
 CLAUDE.md

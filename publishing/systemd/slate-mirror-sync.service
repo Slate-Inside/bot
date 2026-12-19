@@ -1,0 +1,10 @@
+[Unit]
+Description=Slate: mirror GitHub to Codeberg, GitLab, Forgejo and dl.slateos.invalid
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/slate-mirror/env
+ExecStart=/opt/slate-bot/publishing/mirror-all
+TimeoutStartSec=1800

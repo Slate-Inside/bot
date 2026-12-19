@@ -1,5 +1,5 @@
 [Unit]
-Description=Raye: mirror the repos every hour
+Description=Slate: mirror the repos every hour
 
 [Timer]
 OnCalendar=hourly
