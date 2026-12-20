@@ -11,7 +11,7 @@ code is. New here? Read the
 
 | Part | What it does | Code |
 |---|---|---|
-| Support assistant | Answers questions in the help forum, from the same knowledge base as the help bubble on slateos.invalid | [`website/backend/slate_site/discord_gateway.py`](https://github.com/Slate-Inside/website/blob/main/backend/slate_site/discord_gateway.py), [`discord_ai.py`](https://github.com/Slate-Inside/website/blob/main/backend/slate_site/discord_ai.py) |
+| Support assistant | Answers questions in the help forum, from the same knowledge base as the help bubble on slateinside.com | [`website/backend/slate_site/discord_gateway.py`](https://github.com/Slate-Inside/website/blob/main/backend/slate_site/discord_gateway.py), [`discord_ai.py`](https://github.com/Slate-Inside/website/blob/main/backend/slate_site/discord_ai.py) |
 | Knowledge base | The facts both assistants answer from | [`support_facts.md`](https://github.com/Slate-Inside/website/blob/main/backend/slate_site/support_facts.md), built into `support_kb.json` by `website/tools/build_support_kb.py` |
 | Team roles | Gives and removes the Discord roles of Slate Team members when staff accept or revoke them (every 3 minutes) | [`website/backend/slate_site/grants.py`](https://github.com/Slate-Inside/website/blob/main/backend/slate_site/grants.py) |
 | Account badges | Puts the `developer` and `beta-tester` badges on Slate accounts, which open the Dev and Beta channels | [`website/deploy/data-01/slate-team-badges`](https://github.com/Slate-Inside/website/blob/main/deploy/data-01/slate-team-badges) |
@@ -49,13 +49,13 @@ Every package goes through four channels, one APT suite each:
 |---|---|---|
 | Dev | accounts with the `developer` badge | every build, as soon as it is built |
 | Beta | accounts with the `beta-tester` badge | the build with the fixes for what Dev found |
-| Public Beta | anyone who signs up on slateos.invalid | the public beta |
+| Public Beta | anyone who signs up on slateinside.com | the public beta |
 | Stable | everyone | finished versions |
 
 The tools are in the `iso` repository: `tools/publish-repo` writes one
 channel (`--suite resolute-dev --debs DIR`) or promotes the one below it
 (`--suite resolute-beta --from-suite resolute-dev`), and
-`tools/publish-mirrors` copies the signed tree to dl.slateos.invalid and
+`tools/publish-mirrors` copies the signed tree to dl.slateinside.com and
 GitHub Pages. Full guide:
 [`iso/tools/publishing.md`](https://github.com/Slate-Inside/iso/blob/main/tools/publishing.md).
 Only maintainers publish; a contributor's part ends with a merged pull request.
@@ -63,13 +63,13 @@ Only maintainers publish; a contributor's part ends with a merged pull request.
 ### Source code: the mirrors
 
 GitHub is the reference copy. [`publishing/`](publishing/) copies every
-repository to Codeberg, GitLab, git.slateos.invalid and dl.slateos.invalid/git:
+repository to Codeberg, GitLab, git.slateinside.com and dl.slateinside.com/git:
 
 - `mirror-sync.py` pushes the branches GitHub publishes (`main`, `dev`,
   `hotfix/*` and tags) to Codeberg, GitLab and Forgejo. `--check` only
   reports what is behind.
 - `publish-git-mirror.py` rebuilds the plain-HTTPS copies on
-  dl.slateos.invalid/git from the same refs.
+  dl.slateinside.com/git from the same refs.
 - `mirror-all` runs both, hourly through `systemd/slate-mirror-sync.timer`.
 
 Keys come from files named in the environment (see [`.env.example`](.env.example)),

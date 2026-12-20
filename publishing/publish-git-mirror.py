@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Cloudflare git mirror: bare copies of the Slate repos, readable over plain HTTP
-(git's dumb protocol), at https://dl.slateos.invalid/git/<repo>.git (Cloudflare R2, not
-our servers; our own server is Forgejo, git.slateos.invalid). Rebuilt from
+(git's dumb protocol), at https://dl.slateinside.com/git/<repo>.git (Cloudflare R2, not
+our servers; our own server is Forgejo, git.slateinside.com). Rebuilt from
 the GitHub-backed bare copies of mirror-sync.py on every run, then synced to R2.
 The R2 keys are read from $SLATE_R2_ENV and stay in the environment."""
 import os, pathlib, shutil, subprocess, sys, tempfile
@@ -48,12 +48,12 @@ def wrap(title, body):
             "pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;"
             "white-space:pre-wrap;word-break:break-all;color:var(--text)}</style>\n</head>\n<body>\n<main>\n"
             f"<header>{rp._eye()}<span>SlateOS source code</span></header>\n{body}\n"
-            "<footer>SlateOS &middot; <a href=\"https://slateos.invalid/en/source/\">all repositories</a>"
+            "<footer>SlateOS &middot; <a href=\"https://slateinside.com/en/source/\">all repositories</a>"
             " &middot; <a href=\"https://github.com/Slate-Inside\">Slate server</a>"
-            " &middot; <a href=\"https://slateos.invalid/\">slateos.invalid</a></footer>\n</main>\n</body>\n</html>\n")
+            " &middot; <a href=\"https://slateinside.com/\">slateinside.com</a></footer>\n</main>\n</body>\n</html>\n")
 rows = []
 for r in REPOS:
-    url = f"https://dl.slateos.invalid/git/{r}.git"
+    url = f"https://dl.slateinside.com/git/{r}.git"
     desc = DESC.get(r, "")
     links = [("GitHub", f"https://github.com/Slate-Inside/{r}"), ("Codeberg", f"https://codeberg.org/Slate-Inside/{r}"),
              ("GitLab", f"https://gitlab.com/slate-inside/{GL.get(r, r)}"),
@@ -65,7 +65,7 @@ for r in REPOS:
     (STAGE / f"{r}.git" / "index.html").write_text(wrap(r, body))
     if r in DESC:
         rows.append(f'<tr><td class="n"><a href="{r}.git/">{r}</a></td><td class="d">{html.escape(desc)}</td></tr>')
-body = ("<h1>dl.slateos.invalid/git</h1>\n<p>Copies of the SlateOS repositories on Cloudflare, readable by git over plain HTTPS. "
+body = ("<h1>dl.slateinside.com/git</h1>\n<p>Copies of the SlateOS repositories on Cloudflare, readable by git over plain HTTPS. "
         "Open one for its clone command.</p>\n<table>\n<thead><tr><th>Repository</th><th class=\"d\">What</th></tr></thead>\n"
         "<tbody>\n" + "\n".join(rows) + "\n</tbody>\n</table>")
 (STAGE / "index.html").write_text(wrap("Repositories", body))

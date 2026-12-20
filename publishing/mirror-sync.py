@@ -23,7 +23,7 @@ REPOS = ("account apps archive bot community desktop files handbook installer is
          "kernel settings store theme update website wine").split()
 GITLAB_PATH = {"files": "slate-files", "update": "slate-update"}
 STAGE = pathlib.Path(os.environ.get("SLATE_MIRROR_STAGE", "/var/tmp/slate/mirror"))
-FORGEJO = os.environ.get("FORGEJO_PUSH_URL", "https://git.slateos.invalid")
+FORGEJO = os.environ.get("FORGEJO_PUSH_URL", "https://git.slateinside.com")
 # what a public mirror may carry; anything else stays in the lab
 WANTED = ("refs/heads/main", "refs/heads/dev", "refs/heads/hotfix/", "refs/tags/")
 

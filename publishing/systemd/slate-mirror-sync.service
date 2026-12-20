@@ -1,5 +1,5 @@
 [Unit]
-Description=Slate: mirror GitHub to Codeberg, GitLab, Forgejo and dl.slateos.invalid
+Description=Slate: mirror GitHub to Codeberg, GitLab, Forgejo and dl.slateinside.com
 After=network-online.target
 Wants=network-online.target
 
